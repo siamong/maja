@@ -79,7 +79,7 @@ class HomeHero extends StatelessWidget {
                             Text(
                               t.$2,
                               style: GoogleFonts.notoSansKr(
-                                color: Colors.white.withOpacity(0.92),
+                                color: Colors.white.withValues(alpha: 0.92),
                                 fontSize: 12.5,
                                 height: 1.4,
                               ),

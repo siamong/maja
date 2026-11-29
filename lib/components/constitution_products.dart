@@ -15,11 +15,19 @@ class ConstitutionProducts extends StatefulWidget {
     required this.specificPersonalityId,
     this.generalPersonalityId,
     this.constitutionName,
+    this.userGender,
+    this.userBirthdate,
   });
 
   final int specificPersonalityId;
   final int? generalPersonalityId;
   final String? constitutionName;
+
+  /// 'Female' / 'Male'. Defaults to the signed-in user's profile.
+  final String? userGender;
+
+  /// Defaults to the signed-in user's profile.
+  final DateTime? userBirthdate;
 
   @override
   State<ConstitutionProducts> createState() => _ConstitutionProductsState();
@@ -28,23 +36,64 @@ class ConstitutionProducts extends StatefulWidget {
 class _ConstitutionProductsState extends State<ConstitutionProducts> {
   late final Future<List<StoreItemRow>> _items = _load();
 
+  /// Store items use '10대'…'70대'; returns null when the age is unknown.
+  static String? _decade(DateTime? birth) {
+    if (birth == null || birth.year < 1900) return null;
+    final now = DateTime.now();
+    var age = now.year - birth.year;
+    if (now.month < birth.month ||
+        (now.month == birth.month && now.day < birth.day)) {
+      age--;
+    }
+    if (age < 0) return null;
+    final d = (age ~/ 10).clamp(1, 7) * 10;
+    return '$d대';
+  }
+
+  /// Store items use '남성' / '여성' / '남녀공통' (or empty for any).
+  static bool _genderFits(String? itemGender, String? userGender) {
+    final g = (userGender ?? '').toLowerCase();
+    if (g.isEmpty || itemGender == null || itemGender.isEmpty) return true;
+    if (itemGender == '여성') return g == 'female';
+    if (itemGender == '남성') return g == 'male';
+    return true;
+  }
+
   Future<List<StoreItemRow>> _load() async {
     final sid = widget.specificPersonalityId;
     final gid = widget.generalPersonalityId;
+    final user = FFAppState().CurrentUser;
+    final gender = widget.userGender ?? user.gender;
+    final decade = _decade(widget.userBirthdate ?? user.birthdate);
     final filter = gid != null
         ? 'specific_personality_ids.cs.{$sid},general_personality_ids.cs.{$gid}'
         : 'specific_personality_ids.cs.{$sid}';
-    final rows = await StoreItemTable().queryRows(
-      queryFn: (q) => q.or(filter).order('created_at', ascending: false),
-      limit: 12,
-    );
-    // Exact 8-type matches first, then general (4-type) matches; hide hidden.
-    final visible = rows.where((r) => r.isHidden != true).toList()
-      ..sort((a, b) {
-        final am = a.specificPersonalityIds.contains(sid) ? 0 : 1;
-        final bm = b.specificPersonalityIds.contains(sid) ? 0 : 1;
-        return am.compareTo(bm);
-      });
+    List<StoreItemRow> rows;
+    try {
+      rows = await StoreItemTable().queryRows(
+        queryFn: (q) => q.or(filter).order('created_at', ascending: false),
+        limit: 40,
+      );
+    } catch (_) {
+      return const []; // section hides itself; the report still renders
+    }
+    // Drop hidden items and ones aimed at another gender or age group.
+    final visible = rows
+        .where((r) => r.isHidden != true)
+        .where((r) => _genderFits(r.gender, gender))
+        .where((r) =>
+            decade == null || r.ageGroup.isEmpty || r.ageGroup.contains(decade))
+        .toList();
+    // Exact 8-type matches first, then items aimed at fewer constitutions
+    // (more targeted), then newest (query order).
+    int rank(StoreItemRow r) =>
+        (r.specificPersonalityIds.contains(sid) ? 0 : 100) +
+        (r.generalPersonalityIds.isEmpty ? 4 : r.generalPersonalityIds.length);
+    final order = {for (var i = 0; i < visible.length; i++) visible[i]: i};
+    visible.sort((a, b) {
+      final c = rank(a).compareTo(rank(b));
+      return c != 0 ? c : order[a]!.compareTo(order[b]!);
+    });
     return visible.take(4).toList();
   }
 
@@ -66,7 +115,7 @@ class _ConstitutionProductsState extends State<ConstitutionProducts> {
           margin: const EdgeInsets.only(top: 8),
           padding: const EdgeInsets.fromLTRB(20, 28, 20, 36),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.07),
+            color: color.withValues(alpha: 0.07),
             border: Border(top: BorderSide(color: color, width: 4)),
           ),
           child: Column(
@@ -101,9 +150,11 @@ class _ConstitutionProductsState extends State<ConstitutionProducts> {
                   for (final item in items)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: StoreListTileComponentWidget(
+                      child: Center(
+                        child: StoreListTileComponentWidget(
                         key: ValueKey('constitution_product_${item.id}'),
                         storeItem: item,
+                        ),
                       ),
                     ),
                   const SizedBox(height: 4),
