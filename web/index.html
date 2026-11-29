@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    Alternatively, build your application passing the --base-href parameter
+    specifying the new root path of your web app.
+
+    Fore more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="MAJA">
+
+  
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>MAJA</title>
+  <meta name="keywords" content="한의사의 정성이 담긴 맞춤형 건강 솔루션">
+<meta name="naver-site-verification" content="4122808c07bda430400ffbe5f0570e4525da3924" />
+  <style>
+    #full-height-width-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #2B6CF5;
+      z-index: 9999999;
+    }
+    #wm-loading-animation {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 1;
+      transition: opacity 2s ease-in-out;
+    }
+    .logo {
+      width: 200px;
+      height: auto;
+      display: block;
+      margin-bottom: 35px;
+    }
+    .spinning-bar {
+      height: 40px;
+    }
+    @keyframes hide-animation {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+ <script>
+  (function() {
+    // Ensure that the script runs after the DOM has loaded.
+    document.addEventListener("DOMContentLoaded", function() {
+      // Get the loading animation element by ID.
+      var loadingAnimation = document.getElementById("wm-loading-animation");
+
+      // Set a timer to hide the loading animation after 2 seconds (5000 milliseconds).
+      var timer = setTimeout(function() {
+        loadingAnimation.classList.add("hide-animation");
+      }, 1000);
+
+      // Check if the page has finished loading.
+      if (document.readyState === "complete") {
+        // If the page has finished loading, clear the timer.
+        clearTimeout(timer);
+        // Hide the loading animation immediately.
+        loadingAnimation.classList.add("hide-animation");
+      } else {
+        // If the page has not finished loading, wait for it to load.
+        window.addEventListener("load", function() {
+          // Once the page has finished loading, clear the timer.
+          clearTimeout(timer);
+          // Hide the loading animation immediately.
+          loadingAnimation.classList.add("hide-animation");
+        });
+      }
+    });
+  })();
+</script>
+<body>
+      <div id="wm-loading-animation">
+            <center>
+            <img class="spinning-bar" src="https://firebasestorage.googleapis.com/v0/b/seoul-guide-medical-esmel2.appspot.com/o/loading-gif.gif?alt=media&token=0ea0c0a5-69ac-4554-b5a2-55ff973b46f0" /></center> <!-- URL to a loading GIF-->
+      </div>
+</body>
+</html>
+
+  
+
+  <!-- Favicon -->
+  <link rel="icon" href="maja_logo.svg" sizes="any"/>
+  
+
+  <!-- Open Graph & SEO tags -->
+  <meta property="og:title" content="AI와 한의사가 만든 사상체질분석 솔루션" />
+  <meta property="og:description" content="AI와 체질 전문 한의사의 정성이 담긴 맞춤형 건강 솔루션" />
+  <meta property="og:image" content="/assets/assets/images/maja_logo.svg" /> 
+  <meta name="twitter:title" content="AI와 한의사가 만든 사상체질분석 솔루션" />
+  <meta name="twitter:description" content="AI와 체질 전문 한의사의 정성이 담긴 맞춤형 건강 솔루션" />
+  <meta name="twitter:image" content="/assets/assets/images/maja_logo.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title> AI와 한의사가 만든 사상체질분석 솔루션 </title>
+  <meta name="description" content="AI와 체질 전문 한의사의 정성이 담긴 맞춤형 건강 솔루션" />
+    
+
+  <!-- Status Bar color in Safari browser (iOS) and PWA -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#1d2428">
+
+  <link rel="manifest" href="manifest.json">
+  
+</head>
+<body>
+  
+  
+  
+  
+  
+  
+  <script>
+    {{flutter_bootstrap_js}}
+  </script>
+</body>
+</html>
