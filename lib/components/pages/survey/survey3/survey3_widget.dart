@@ -163,6 +163,67 @@ class _Survey3WidgetState extends State<Survey3Widget> {
     super.dispose();
   }
 
+  bool get _isLastQuestion => functions.addOne(_model.pageViewCurrentIndex) >=
+                                      valueOrDefault<int>(
+                                        valueOrDefault<String>(
+                                                  functions
+                                                      .getAgeGroupFromBirthdate(
+                                                          valueOrDefault<int>(
+                                                    FFAppState()
+                                                        .CurrentUser
+                                                        .birthdate
+                                                        ?.millisecondsSinceEpoch,
+                                                    0,
+                                                  )),
+                                                  '0',
+                                                ) ==
+                                                '<11'
+                                            ? valueOrDefault<int>(
+                                                _model.questionsResult2?.length,
+                                                0,
+                                              )
+                                            : valueOrDefault<int>(
+                                                _model.questionsResult?.length,
+                                                0,
+                                              ),
+                                        0,
+                                      );
+
+  Future<void> _goNext() async {
+                                    _model.selected = null;
+                                    _model.selectedChoices = [];
+                                    safeSetState(() {});
+                                    await _model.pageViewController?.nextPage(
+                                      duration: Duration(milliseconds: 300),
+                                      curve: Curves.ease,
+                                    );
+                                    _model.selected = () {
+                                      if (_model.pointGoesTo.length <
+                                          valueOrDefault<int>(
+                                            _model.pageViewCurrentIndex + 1,
+                                            0,
+                                          )) {
+                                        return '';
+                                      } else if (_model.pointGoesTo
+                                              .elementAtOrNull(_model
+                                                  .pageViewCurrentIndex) ==
+                                          'E') {
+                                        return 'yes';
+                                      } else {
+                                        return 'no';
+                                      }
+                                    }();
+                                    safeSetState(() {});
+                                  }
+
+  // Auto-advance after an answer is picked (not on the last question).
+  Future<void> _autoAdvance() async {
+    if (_isLastQuestion) return;
+    await Future.delayed(const Duration(milliseconds: 280));
+    if (!mounted) return;
+    await _goNext();
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -204,7 +265,7 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                 },
               ),
               title: Text(
-                '3단계 설문',
+                '체질 설문',
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       font: GoogleFonts.notoSansKr(
                         fontWeight: FlutterFlowTheme.of(context)
@@ -632,7 +693,7 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                 .start,
                                                         children: [
                                                           Text(
-                                                            '3단계 설문',
+                                                            '3/3단계 · 질문 ${questionsIndex + 1} / ${questions.length}',
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .titleSmall
@@ -809,7 +870,8 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                               }
 
                                                                               safeSetState(() {});
-                                                                            },
+                                                                              await _autoAdvance();
+},
                                                                             child:
                                                                                 Container(
                                                                               width: double.infinity,
@@ -1029,7 +1091,8 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                         safeSetState(
                                                                             () {});
                                                                       }
-                                                                    },
+                                                                      await _autoAdvance();
+},
                                                                     child:
                                                                         Container(
                                                                       width: double
@@ -1255,7 +1318,7 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                 .start,
                                                         children: [
                                                           Text(
-                                                            '3단계 설문',
+                                                            '3/3단계 · 질문 ${questionsIndex + 1} / ${questions.length}',
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .titleSmall
@@ -1388,7 +1451,8 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                         safeSetState(
                                                                             () {});
                                                                       }
-                                                                    },
+                                                                      await _autoAdvance();
+},
                                                                     child:
                                                                         Container(
                                                                       width:
@@ -1488,7 +1552,8 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                                                         safeSetState(
                                                                             () {});
                                                                       }
-                                                                    },
+                                                                      await _autoAdvance();
+},
                                                                     child:
                                                                         Container(
                                                                       width:
@@ -1678,31 +1743,8 @@ class _Survey3WidgetState extends State<Survey3Widget> {
                                   hoverColor: Colors.transparent,
                                   highlightColor: Colors.transparent,
                                   onTap: () async {
-                                    _model.selected = null;
-                                    _model.selectedChoices = [];
-                                    safeSetState(() {});
-                                    await _model.pageViewController?.nextPage(
-                                      duration: Duration(milliseconds: 300),
-                                      curve: Curves.ease,
-                                    );
-                                    _model.selected = () {
-                                      if (_model.pointGoesTo.length <
-                                          valueOrDefault<int>(
-                                            _model.pageViewCurrentIndex + 1,
-                                            0,
-                                          )) {
-                                        return '';
-                                      } else if (_model.pointGoesTo
-                                              .elementAtOrNull(_model
-                                                  .pageViewCurrentIndex) ==
-                                          'E') {
-                                        return 'yes';
-                                      } else {
-                                        return 'no';
-                                      }
-                                    }();
-                                    safeSetState(() {});
-                                  },
+ await _goNext();
+ },
                                   child: Container(
                                     height: 100.0,
                                     decoration: BoxDecoration(
