@@ -461,7 +461,7 @@ class _DeleteWidgetState extends State<DeleteWidget> {
                                   highlightColor: Colors.transparent,
                                   onTap: () async {
                                     _model.referrerResult =
-                                        await UsersTable().queryRows(
+                                        await ReferralDirectoryTable().queryRows(
                                       queryFn: (q) => q.eqOrNull(
                                         'referral_code',
                                         _model.referralCodeFieldTextController
@@ -506,7 +506,7 @@ class _DeleteWidgetState extends State<DeleteWidget> {
                                     }
 
                                     _model.referredPeople =
-                                        await UsersTable().queryRows(
+                                        await ReferralDirectoryTable().queryRows(
                                       queryFn: (q) => q.eqOrNull(
                                         'referrer_id',
                                         _model.referrerResult?.firstOrNull?.id,

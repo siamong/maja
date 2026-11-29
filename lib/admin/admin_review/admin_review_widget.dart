@@ -110,7 +110,7 @@ class _AdminReviewWidgetState extends State<AdminReviewWidget> {
                           selectedNav: 7,
                         ),
                       ),
-                      if (rowUsersRow?.isAdmin ?? true)
+                      if (rowUsersRow?.isAdmin ?? false)
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional(0.0, -1.0),

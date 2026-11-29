@@ -106,7 +106,7 @@ class _AdminQuestionsWidgetState extends State<AdminQuestionsWidget> {
                           selectedNav: 6,
                         ),
                       ),
-                      if (rowUsersRow?.isAdmin ?? true)
+                      if (rowUsersRow?.isAdmin ?? false)
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional(0.0, -1.0),

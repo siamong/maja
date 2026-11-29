@@ -2519,7 +2519,7 @@ class _PremiumReportTabWidgetState extends State<PremiumReportTabWidget>
                                                 List<
                                                     UsersLatestPersonalityRow>>(
                                               future:
-                                                  UsersLatestPersonalityTable()
+                                                  ReviewAuthorPersonalityTable()
                                                       .querySingleRow(
                                                 queryFn: (q) => q.eqOrNull(
                                                   'user_id',
@@ -2660,7 +2660,7 @@ class _PremiumReportTabWidgetState extends State<PremiumReportTabWidget>
                                             ),
                                       ),
                                       FutureBuilder<List<UsersRow>>(
-                                        future: UsersTable().querySingleRow(
+                                        future: ReviewAuthorProfilesTable().querySingleRow(
                                           queryFn: (q) => q.eqOrNull(
                                             'id',
                                             listViewReviewsRow.userId,

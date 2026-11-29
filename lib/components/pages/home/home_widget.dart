@@ -3139,7 +3139,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                                                             child: FutureBuilder<
                                                                 List<
                                                                     UsersLatestPersonalityRow>>(
-                                                              future: UsersLatestPersonalityTable()
+                                                              future: ReviewAuthorPersonalityTable()
                                                                   .querySingleRow(
                                                                 queryFn: (q) =>
                                                                     q.eqOrNull(
@@ -3281,7 +3281,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                                                       ),
                                                       FutureBuilder<
                                                           List<UsersRow>>(
-                                                        future: UsersTable()
+                                                        future: ReviewAuthorProfilesTable()
                                                             .querySingleRow(
                                                           queryFn: (q) =>
                                                               q.eqOrNull(
