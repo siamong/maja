@@ -192,7 +192,7 @@ class _BasicReportTabWidgetState extends State<BasicReportTabWidget>
                   // Result header takes the constitution's colour (redesign step 3).
                   color: ConstitutionColors.of(
                           _model.specificPersonalityResult?.firstOrNull?.name)
-                      .withOpacity(0.10),
+                      .withValues(alpha: 0.10),
                   border: Border(
                     top: BorderSide(
                       color: ConstitutionColors.of(
