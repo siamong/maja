@@ -66,6 +66,11 @@ class _OnboardingCopyWidgetState extends State<OnboardingCopyWidget> {
         }
       } else {
         _model.result = await actions.handleAuthCallback();
+        // No login session in the URL (plain visit): don't sign in with
+        // empty values -- that stored a fake "null" user.
+        if (_model.result == null) {
+          return;
+        }
         GoRouter.of(context).prepareAuthEvent();
         await authManager.signIn(
           authenticationToken: getJsonField(
