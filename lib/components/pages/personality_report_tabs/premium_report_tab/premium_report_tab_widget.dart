@@ -1,4 +1,3 @@
-import '/components/constitution_products.dart';
 import '/auth/custom_auth/auth_util.dart';
 import '/backend/supabase/supabase.dart';
 import '/components/meal_caution_component/meal_caution_component_widget.dart';
@@ -2780,13 +2779,6 @@ class _PremiumReportTabWidgetState extends State<PremiumReportTabWidget>
                   ),
                 ),
               ),
-              // Redesign step 5: products matched to this constitution.
-              if (_model.specificPersonality != null)
-                ConstitutionProducts(
-                  specificPersonalityId: _model.specificPersonality!.id,
-                  generalPersonalityId: _model.generalPersonality?.id,
-                  constitutionName: _model.specificPersonality?.name,
-                ),
             ],
           ),
         ),
