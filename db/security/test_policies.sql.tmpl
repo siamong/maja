@@ -1,0 +1,163 @@
+-- DRY RUN: applies phase A + B, checks access as anon / member / admin / new
+-- signup, then RAISES at the end so the whole transaction rolls back.
+-- Nothing in this script is ever committed.
+begin;
+/*PHASE_A*/
+/*PHASE_B*/
+/*PHASE_C*/
+/*PHASE_D*/
+
+create temp table t (n serial, who text, label text, expect text, got text);
+grant all on t to public;
+grant all on sequence t_n_seq to public;
+
+do $$
+declare
+  u uuid;   -- ordinary member with survey results and a referral code
+  a uuid;   -- admin
+  x uuid;   -- another ordinary member
+  cases text[][];
+  code text;
+  c text[];
+  got text;
+  rc bigint;
+  n_users bigint; n_resp bigint; n_own bigint; n_friends bigint; n_uwr bigint;
+begin
+  select us.id into u from public.users us
+   where coalesce(us.is_admin, false) = false and us.referral_code is not null
+     and exists (select 1 from public.responses r where r."user" = us.id)
+   order by us.created_at limit 1;
+  select us.id into a from public.users us where us.is_admin order by us.created_at limit 1;
+  select us.referral_code into code from public.users us where us.id = u;
+  select us.id into x from public.users us where coalesce(us.is_admin, false) = false and us.id <> u order by us.created_at desc limit 1;
+
+  -- {who, label, expect, sql}. sql returning one value; 'ERR' = must fail.
+  cases := array[
+    ['anon','users select','0','select count(*) from public.users'],
+    ['anon','users update all','0','with x as (update public.users set name = name returning 1) select count(*) from x'],
+    ['anon','users delete all','0','with x as (delete from public.users returning 1) select count(*) from x'],
+    ['anon','responses select','0','select count(*) from public.responses'],
+    ['anon','responses insert','ERR','insert into public.responses(a_points) values (1)'],
+    ['anon','reviews visible','>0','select count(*) from public.reviews'],
+    ['anon','reviews hidden visible','0','select count(*) from public.reviews where is_hidden'],
+    ['anon','reviews insert','ERR','insert into public.reviews(content, rating) values (''x'', 5)'],
+    ['anon','reviews delete','0','with x as (delete from public.reviews returning 1) select count(*) from x'],
+    ['anon','review_author_profiles rows','>0','select count(*) from public.review_author_profiles'],
+    ['anon','review_author_profiles masked','true','select coalesce(bool_and(name ~ ''^.\*+$'' or char_length(name) <= 1), true) from public.review_author_profiles'],
+    ['anon','review_author_profiles columns','id,name,birthdate,city','select string_agg(column_name, '','' order by ordinal_position) from information_schema.columns where table_schema=''public'' and table_name=''review_author_profiles'''],
+    ['anon','review_author_personality rows','>0','select count(*) from public.review_author_personality'],
+    ['anon','public_stats','=users','select user_count from public.public_stats'],
+    ['anon','referral_directory','ERR','select count(*) from public.referral_directory'],
+    ['anon','users_latest_personality','ERR','select count(*) from public.users_latest_personality'],
+    ['anon','user_with_referrals view','ERR','select count(*) from public.user_with_referrals_and_specific_personality'],
+    ['anon','review_with_user_data','ERR','select count(*) from public.review_with_user_data'],
+    ['anon','store_item read','>0','select count(*) from public.store_item'],
+    ['anon','store_item update','0','with x as (update public.store_item set name = name returning 1) select count(*) from x'],
+    ['anon','questions read','>0','select count(*) from public.questions'],
+    ['anon','surveys read','>0','select count(*) from public.surveys'],
+    ['anon','surveys update','0','with x as (update public.surveys set title = title returning 1) select count(*) from x'],
+    ['anon','result counts view','>0','select count(*) from public.specific_personality_result_count'],
+    ['anon','distinct_store_category','>0','select count(*) from public.distinct_store_category'],
+    ['anon','click log insert (anonymous)','1','with x as (insert into public.item_analytics(store_item_id, user_id) select id, null from public.store_item limit 1 returning 1) select count(*) from x'],
+    ['anon','click log read','0','select count(*) from public.item_analytics'],
+    ['anon','can call user-list routine','false','select bool_or(has_function_privilege(''anon'', p.oid, ''EXECUTE'')) from pg_proc p where p.proname in (''get_all_users_with_less3_referrals'',''get_users_with_7days_last_response'')'],
+    ['anon','can call notification routines','false','select bool_or(has_function_privilege(''anon'', p.oid, ''EXECUTE'')) from pg_proc p where p.proname in (''send_referral_notifications'',''send_weekly_referral_notifications'')'],
+    ['anon','http_* still in API schema public','0','select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = ''public'' and p.proname like ''http%'''],
+    ['anon','http_post resolvable for cron (postgres search_path)','true','select (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = any(string_to_array(replace(replace(coalesce((select substring(c from ''search_path=(.*)'') from pg_roles r, unnest(r.rolconfig) c where r.rolname = ''postgres'' and c like ''search_path=%''), ''public''), ''"'', ''''), '' '', ''''), '','')) and p.proname = ''http_post'') > 0'],
+    ['anon','storage: upload product image','ERR','insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-anon.png'')'],
+    ['anon','storage: delete product images','ERR','with x as (delete from storage.objects where bucket_id = ''product'' returning 1) select count(*) from x'],
+    ['anon','storage: read product images','>0','select count(*) from storage.objects where bucket_id = ''product'''],
+    ['member','storage: upload product image','ERR','insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-member.png'')'],
+    ['member','storage: delete product images','ERR','with x as (delete from storage.objects where bucket_id = ''product'' returning 1) select count(*) from x'],
+    ['member','can call notification routines','false','select bool_or(has_function_privilege(''authenticated'', p.oid, ''EXECUTE'')) from pg_proc p where p.proname in (''send_referral_notifications'',''send_weekly_referral_notifications'')'],
+    ['member','users select','1','select count(*) from public.users'],
+    ['member','own profile update','1','with x as (update public.users set city = city where id = auth.uid() returning 1) select count(*) from x'],
+    ['member','other profile update','0','with x as (update public.users set city = city where id <> auth.uid() returning 1) select count(*) from x'],
+    ['member','self-promote admin','ERR','update public.users set is_admin = true where id = auth.uid()'],
+    ['member','responses own','=own_responses','select count(*) from public.responses'],
+    ['member','responses insert other','ERR','insert into public.responses("user", a_points) values (''%X%''::uuid, 1)'],
+    ['member','latest personality view','1','select count(*) from public.users_latest_personality'],
+    ['member','referrals view own','1','select count(*) from public.user_with_referrals_and_specific_personality'],
+    ['member','referral_count_view own','1','select count(*) from public.referral_count_view'],
+    ['member','friends view','=own_or_referred','select count(*) from public.users_did_survey_view'],
+    ['member','referral lookup by code','1','select count(*) from public.referral_directory where referral_code = ''%CODE%'''],
+    ['member','default referrer lookup','>0','select count(*) from public.referral_directory where email = ''cs@greenroot.im'''],
+    ['member','referral_directory columns','id,referral_code,referrer_id,email','select string_agg(column_name, '','' order by ordinal_position) from information_schema.columns where table_schema=''public'' and table_name=''referral_directory'''],
+    ['member','review insert as other','ERR','insert into public.reviews(user_id, content, rating, type) values (''%X%''::uuid, ''t'', 5, ''basic'')'],
+    ['member','store_item update','0','with x as (update public.store_item set name = name returning 1) select count(*) from x'],
+    ['member','admin review view','0','select count(*) from public.review_with_user_data'],
+    ['admin','users select','=users','select count(*) from public.users'],
+    ['admin','toggle other is_admin','1','with x as (update public.users set is_admin = coalesce(is_admin, false) where id = ''%X%''::uuid returning 1) select count(*) from x'],
+    ['admin','store_item update','>0','with x as (update public.store_item set name = name returning 1) select count(*) from x'],
+    ['admin','questions update','>0','with x as (update public.questions set question_text = question_text returning 1) select count(*) from x'],
+    ['admin','admin review view','>0','select count(*) from public.review_with_user_data'],
+    ['admin','all responses','=responses','select count(*) from public.responses'],
+    ['admin','users_with_referrals all','=uwr','select count(*) from public.user_with_referrals_and_specific_personality'],
+    ['admin','storage: upload product image','1','with x as (insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-admin.png'') returning 1) select count(*) from x'],
+    ['member','responses insert own','1','with x as (insert into public.responses("user", a_points) values (auth.uid(), 1) returning 1) select count(*) from x'],
+    ['member','review insert own','1','with x as (insert into public.reviews(user_id, content, rating, type) values (auth.uid(), ''t'', 5, ''basic'') returning 1) select count(*) from x'],
+    ['member','click log insert own','1','with x as (insert into public.item_analytics(store_item_id, user_id) select id, auth.uid() from public.store_item limit 1 returning 1) select count(*) from x'],
+    ['admin','reviews hide/unhide','>0','with x as (update public.reviews set is_hidden = is_hidden returning 1) select count(*) from x']
+  ];
+
+  -- expected values, captured before any test writes anything
+  select count(*) into n_users from public.users;
+  select count(*) into n_resp from public.responses;
+  select count(*) into n_own from public.responses r where r."user" = u;
+  select count(*) into n_friends from private.users_did_survey_view v where v.id = u or v.referrer_id = u;
+  select count(*) into n_uwr from private.user_with_referrals_and_specific_personality;
+
+  foreach c slice 1 in array cases loop
+    -- become the caller
+    if c[1] = 'anon' then
+      perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+      execute 'set local role anon';
+    else
+      perform set_config('request.jwt.claims',
+        json_build_object('sub', case when c[1] = 'admin' then a else u end, 'role', 'authenticated')::text, true);
+      execute 'set local role authenticated';
+    end if;
+    begin
+      execute replace(replace(c[4], '%X%', x::text), '%CODE%', code) into got;
+      got := coalesce(got, 'null');
+    exception when others then
+      got := 'ERR';
+    end;
+    execute 'reset role';
+    insert into t(who, label, expect, got) values (c[1], c[2],
+      case c[3] when '=users' then n_users::text when '=responses' then n_resp::text
+                when '=own_responses' then n_own::text when '=own_or_referred' then n_friends::text
+                when '=uwr' then n_uwr::text else c[3] end, got);
+  end loop;
+
+
+  -- new sign-up: drop one member row (rolled back) and recreate it as that user
+  delete from public.users where id = x;
+  perform set_config('request.jwt.claims', json_build_object('sub', x, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    insert into public.users(id) values (x);
+    got := 'ok';
+  exception when others then got := 'ERR ' || sqlerrm; end;
+  execute 'reset role';
+  insert into t(who, label, expect, got) values ('new user', 'sign-up insert own row', 'ok', got);
+  delete from public.users where id = x;
+  execute 'set local role authenticated';
+  begin
+    insert into public.users(id, is_admin) values (x, true);
+    got := 'ok';
+  exception when others then got := 'ERR'; end;
+  execute 'reset role';
+  insert into t(who, label, expect, got) values ('new user', 'sign-up as admin', 'ERR', got);
+end $$;
+
+-- Report and roll back (an exception guarantees nothing is committed).
+do $$
+declare r text;
+begin
+  select string_agg(
+           case when (expect = got) or (expect = '>0' and got ~ '^[0-9]+$' and got::bigint > 0) then 'PASS' else 'FAIL' end
+           || ' | ' || who || ' | ' || label || ' | expect ' || expect || ' | got ' || got, E'\n' order by n)
+    into r from t;
+  raise exception E'DRY-RUN RESULT (rolled back)\n%', r;
+end $$;

@@ -16,8 +16,10 @@ Future<int> getUsersCount() async {
   final supabase = Supabase.instance.client;
 
 // Fetch the count of users directly from the database
-  // HEAD request: returns only the row count, never the user rows themselves.
-  final count = await supabase.from('users').count(CountOption.exact);
+  // Read the total from the public_stats view: visitors cannot read the
+  // users table itself (row level security).
+  final row = await supabase.from('public_stats').select('user_count').single();
+  final count = (row['user_count'] as num?)?.toInt() ?? 0;
 
   return count + 1000;
 }

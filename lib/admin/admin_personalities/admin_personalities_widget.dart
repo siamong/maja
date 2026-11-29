@@ -98,7 +98,7 @@ class _AdminPersonalitiesWidgetState extends State<AdminPersonalitiesWidget> {
                           selectedNav: 1,
                         ),
                       ),
-                      if (rowUsersRow?.isAdmin ?? true)
+                      if (rowUsersRow?.isAdmin ?? false)
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional(0.0, -1.0),

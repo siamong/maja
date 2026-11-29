@@ -464,7 +464,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                                 child: FFButtonWidget(
                                                   onPressed: () async {
                                                     _model.referrerExists =
-                                                        await UsersTable()
+                                                        await ReferralDirectoryTable()
                                                             .queryRows(
                                                       queryFn: (q) =>
                                                           q.eqOrNull(
@@ -669,7 +669,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                                                   .noReferralCheckboxValue!;
                                                         });
                                                         _model.defaultReferrer =
-                                                            await UsersTable()
+                                                            await ReferralDirectoryTable()
                                                                 .queryRows(
                                                           queryFn: (q) =>
                                                               q.eqOrNull(
@@ -2977,7 +2977,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                           );
                                           if (_model.noReferralCheckboxValue!) {
                                             _model.referrerResult2 =
-                                                await UsersTable().queryRows(
+                                                await ReferralDirectoryTable().queryRows(
                                               queryFn: (q) => q.eqOrNull(
                                                 'email',
                                                 'cs@greenroot.im',
@@ -3025,7 +3025,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                             }
 
                                             _model.referredPeople2 =
-                                                await UsersTable().queryRows(
+                                                await ReferralDirectoryTable().queryRows(
                                               queryFn: (q) => q.eqOrNull(
                                                 'referrer_id',
                                                 _model.referrerResult2
@@ -3053,7 +3053,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                             }
                                           } else {
                                             _model.referrerResult1 =
-                                                await UsersTable().queryRows(
+                                                await ReferralDirectoryTable().queryRows(
                                               queryFn: (q) => q.eqOrNull(
                                                 'referral_code',
                                                 _model
@@ -3104,7 +3104,7 @@ class _SurveyFormWidgetState extends State<SurveyFormWidget> {
                                             }
 
                                             _model.referredPeople =
-                                                await UsersTable().queryRows(
+                                                await ReferralDirectoryTable().queryRows(
                                               queryFn: (q) => q.eqOrNull(
                                                 'referrer_id',
                                                 _model.referrerResult1

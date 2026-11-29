@@ -113,7 +113,7 @@ class _AdminStoreWidgetState extends State<AdminStoreWidget> {
                           selectedNav: 5,
                         ),
                       ),
-                      if (rowUsersRow?.isAdmin ?? true)
+                      if (rowUsersRow?.isAdmin ?? false)
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional(0.0, -1.0),

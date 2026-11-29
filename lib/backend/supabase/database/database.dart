@@ -15,6 +15,7 @@ export 'tables/characteristic_category.dart';
 export 'tables/points.dart';
 export 'tables/health_characteristic_category.dart';
 export 'tables/users_latest_personality.dart';
+export 'tables/safe_views.dart';
 export 'tables/store_item_with_num_of_clicks.dart';
 export 'tables/store_category_priority.dart';
 export 'tables/referral_count_view.dart';
