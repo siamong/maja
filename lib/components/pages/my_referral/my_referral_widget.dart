@@ -415,7 +415,7 @@ class _MyReferralWidgetState extends State<MyReferralWidget> {
                                                         EdgeInsetsDirectional
                                                             .fromSTEB(0.0, 0.0,
                                                                 0.0, 0.0),
-                                                    color: Color(0xFFE0F1FF),
+                                                    color: Color(0xFFEEF0F3),
                                                     textStyle: FlutterFlowTheme
                                                             .of(context)
                                                         .labelMedium
@@ -928,7 +928,7 @@ class _MyReferralWidgetState extends State<MyReferralWidget> {
                                                     borderRadius: 8.0,
                                                     buttonSize: 45.0,
                                                     fillColor:
-                                                        Color(0xFFE0F1FF),
+                                                        Color(0xFFEEF0F3),
                                                     icon: FaIcon(
                                                       FaIconData(const IconData(
                                                           /* link */ 0xf0c1,

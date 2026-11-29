@@ -217,7 +217,7 @@ class _OnboardingCopyWidgetState extends State<OnboardingCopyWidget> {
                       Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Color(0xFFEDF7FF),
+                          color: Color(0xFFF5F6F8),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

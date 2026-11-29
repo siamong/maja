@@ -774,7 +774,7 @@ class _SettingsWidgetState extends State<SettingsWidget> {
                                                       EdgeInsetsDirectional
                                                           .fromSTEB(0.0, 0.0,
                                                               0.0, 0.0),
-                                                  color: Color(0xFFE0F1FF),
+                                                  color: Color(0xFFEEF0F3),
                                                   textStyle: FlutterFlowTheme
                                                           .of(context)
                                                       .labelMedium
@@ -1192,7 +1192,7 @@ class _SettingsWidgetState extends State<SettingsWidget> {
                                                                   0.0,
                                                                   0.0,
                                                                   0.0),
-                                                      color: Color(0xFFE0F1FF),
+                                                      color: Color(0xFFEEF0F3),
                                                       textStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -1388,7 +1388,7 @@ class _SettingsWidgetState extends State<SettingsWidget> {
                                                                   0.0,
                                                                   0.0,
                                                                   0.0),
-                                                      color: Color(0xFFE0F1FF),
+                                                      color: Color(0xFFEEF0F3),
                                                       textStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)

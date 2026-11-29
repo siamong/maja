@@ -149,7 +149,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                       iconPadding:
                                           EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
-                                      color: Color(0x34008CFF),
+                                      color: Color(0x1414181F),
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
@@ -210,7 +210,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                   16.0, 0.0, 16.0, 0.0),
                               iconPadding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              color: Color(0x34008CFF),
+                              color: Color(0x1414181F),
                               textStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
@@ -268,7 +268,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered1!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -341,7 +341,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered2!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -414,7 +414,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered3!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -487,7 +487,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered4!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -623,7 +623,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered5!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -827,7 +827,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                     decoration: BoxDecoration(
                                       color: valueOrDefault<Color>(
                                         _model.mouseRegionHovered6!
-                                            ? Color(0x34008CFF)
+                                            ? Color(0x1414181F)
                                             : Colors.transparent,
                                         Colors.transparent,
                                       ),
@@ -974,7 +974,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                   decoration: BoxDecoration(
                                     color: valueOrDefault<Color>(
                                       _model.mouseRegionHovered7!
-                                          ? Color(0x34008CFF)
+                                          ? Color(0x1414181F)
                                           : Colors.transparent,
                                       Colors.transparent,
                                     ),
@@ -1111,7 +1111,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered8!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -1247,7 +1247,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered9!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),
@@ -1404,7 +1404,7 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                                 decoration: BoxDecoration(
                                   color: valueOrDefault<Color>(
                                     _model.mouseRegionHovered10!
-                                        ? Color(0x34008CFF)
+                                        ? Color(0x1414181F)
                                         : Colors.transparent,
                                     Colors.transparent,
                                   ),

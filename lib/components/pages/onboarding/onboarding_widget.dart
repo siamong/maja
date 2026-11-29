@@ -224,7 +224,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFEDF7FF),
+                                  color: Color(0xFFF5F6F8),
                                 ),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -854,7 +854,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                         child: Container(
                                           height: 100.0,
                                           decoration: BoxDecoration(
-                                            color: Color(0xFFEDF7FF),
+                                            color: Color(0xFFF5F6F8),
                                             borderRadius:
                                                 BorderRadius.circular(12.0),
                                           ),

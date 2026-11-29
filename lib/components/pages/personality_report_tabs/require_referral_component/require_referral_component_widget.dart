@@ -160,7 +160,7 @@ class _RequireReferralComponentWidgetState
                                                       BorderRadius.circular(
                                                           16.0),
                                                   border: Border.all(
-                                                    color: Color(0xFF008CFF),
+                                                    color: Color(0xFF14181F),
                                                     width: 1.0,
                                                   ),
                                                 ),
@@ -4708,7 +4708,7 @@ class _RequireReferralComponentWidgetState
                                                 borderRadius:
                                                     BorderRadius.circular(16.0),
                                                 border: Border.all(
-                                                  color: Color(0xFF008CFF),
+                                                  color: Color(0xFF14181F),
                                                   width: 1.0,
                                                 ),
                                               ),

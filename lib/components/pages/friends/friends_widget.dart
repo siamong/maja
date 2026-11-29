@@ -460,7 +460,7 @@ class _FriendsWidgetState extends State<FriendsWidget> {
                                                                   0.0,
                                                                   0.0,
                                                                   0.0),
-                                                      color: Color(0xFFE0F1FF),
+                                                      color: Color(0xFFEEF0F3),
                                                       textStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)

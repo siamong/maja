@@ -3374,7 +3374,7 @@ class _BasicReportTabBackUpWidgetState extends State<BasicReportTabBackUpWidget>
                                       20.0, 10.0, 20.0, 10.0),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  color: Color(0xFFE0F1FF),
+                                  color: Color(0xFFEEF0F3),
                                   textStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -3481,7 +3481,7 @@ class _BasicReportTabBackUpWidgetState extends State<BasicReportTabBackUpWidget>
                             child: Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: Color(0xFFEDF7FF),
+                                color: Color(0xFFF5F6F8),
                                 borderRadius: BorderRadius.circular(24.0),
                               ),
                               child: Padding(

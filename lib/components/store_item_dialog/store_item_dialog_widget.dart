@@ -401,7 +401,7 @@ class _StoreItemDialogWidgetState extends State<StoreItemDialogWidget> {
 
                                                   return Container(
                                                     decoration: BoxDecoration(
-                                                      color: Color(0xFFEDF7FF),
+                                                      color: Color(0xFFF5F6F8),
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               16.0),

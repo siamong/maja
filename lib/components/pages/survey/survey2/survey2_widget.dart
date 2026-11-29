@@ -417,7 +417,7 @@ class _Survey2WidgetState extends State<Survey2Widget> {
                                                                     .fontStyle,
                                                           ),
                                                           color:
-                                                              Color(0xFF008CFF),
+                                                              Color(0xFF14181F),
                                                           fontSize: 10.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
@@ -1242,7 +1242,7 @@ class _Survey2WidgetState extends State<Survey2Widget> {
                                   width: MediaQuery.sizeOf(context).width * 0.5,
                                   height: 100.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFEDF7FF),
+                                    color: Color(0xFFF5F6F8),
                                   ),
                                   child: Align(
                                     alignment: AlignmentDirectional(0.0, 0.0),
@@ -1261,7 +1261,7 @@ class _Survey2WidgetState extends State<Survey2Widget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                            color: Color(0xFF008CFF),
+                                            color: Color(0xFF14181F),
                                             fontSize: 14.0,
                                             letterSpacing: 0.0,
                                             fontWeight:

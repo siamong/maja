@@ -4184,7 +4184,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                               Container(
                                 width: double.infinity,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFEDF7FF),
+                                  color: Color(0xFFF5F6F8),
                                 ),
                                 child: Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(

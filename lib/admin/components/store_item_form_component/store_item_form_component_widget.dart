@@ -1677,7 +1677,7 @@ class _StoreItemFormComponentWidgetState
 
                                               return Container(
                                                 decoration: BoxDecoration(
-                                                  color: Color(0xFFEDF7FF),
+                                                  color: Color(0xFFF5F6F8),
                                                   borderRadius:
                                                       BorderRadius.circular(
                                                           16.0),
@@ -1994,7 +1994,7 @@ class _StoreItemFormComponentWidgetState
 
                                             return Container(
                                               decoration: BoxDecoration(
-                                                color: Color(0xFFEDF7FF),
+                                                color: Color(0xFFF5F6F8),
                                                 borderRadius:
                                                     BorderRadius.circular(16.0),
                                               ),
@@ -2683,7 +2683,7 @@ class _StoreItemFormComponentWidgetState
                                               ),
                                               focusedBorder: OutlineInputBorder(
                                                 borderSide: BorderSide(
-                                                  color: Color(0xFF008CFF),
+                                                  color: Color(0xFF14181F),
                                                   width: 1.0,
                                                 ),
                                                 borderRadius:

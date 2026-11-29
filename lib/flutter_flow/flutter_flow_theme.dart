@@ -144,21 +144,21 @@ class LightModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF008CFF);
+  late Color primary = const Color(0xFF14181F);
   late Color secondary = const Color(0xFF39D2C0);
-  late Color tertiary = const Color(0xFF2D4495);
+  late Color tertiary = const Color(0xFF1E7BFF);
   late Color alternate = const Color(0xFFE0E3E7);
-  late Color primaryText = const Color(0xFF303D4C);
+  late Color primaryText = const Color(0xFF14181F);
   late Color secondaryText = const Color(0xFFC0C5CE);
   late Color primaryBackground = const Color(0xFFFFFFFF);
-  late Color secondaryBackground = const Color(0xFFF2F3F5);
-  late Color accent1 = const Color(0x32008CFF);
-  late Color accent2 = const Color(0xFF2D4495);
+  late Color secondaryBackground = const Color(0xFFF5F6F8);
+  late Color accent1 = const Color(0x1414181F);
+  late Color accent2 = const Color(0xFF1E7BFF);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xCCFFFFFF);
-  late Color success = const Color(0xFF249689);
+  late Color success = const Color(0xFF0E9F4D);
   late Color warning = const Color(0xFFF9CF58);
-  late Color error = const Color(0xFFFF5963);
+  late Color error = const Color(0xFFF0342F);
   late Color info = const Color(0xFFFFFFFF);
 }
 
@@ -219,63 +219,63 @@ class ThemeTypography extends Typography {
   bool get displayLargeIsCustom => false;
   TextStyle get displayLarge => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 66.0,
       );
   String get displayMediumFamily => 'Noto Sans KR';
   bool get displayMediumIsCustom => false;
   TextStyle get displayMedium => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 46.0,
       );
   String get displaySmallFamily => 'Noto Sans KR';
   bool get displaySmallIsCustom => false;
   TextStyle get displaySmall => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 38.0,
       );
   String get headlineLargeFamily => 'Noto Sans KR';
   bool get headlineLargeIsCustom => false;
   TextStyle get headlineLarge => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 34.0,
       );
   String get headlineMediumFamily => 'Noto Sans KR';
   bool get headlineMediumIsCustom => false;
   TextStyle get headlineMedium => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 30.0,
       );
   String get headlineSmallFamily => 'Noto Sans KR';
   bool get headlineSmallIsCustom => false;
   TextStyle get headlineSmall => GoogleFonts.notoSansKr(
         color: theme.primaryText,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w800,
         fontSize: 26.0,
       );
   String get titleLargeFamily => 'Noto Sans KR';
   bool get titleLargeIsCustom => false;
   TextStyle get titleLarge => GoogleFonts.notoSansKr(
-        color: Color(0xFF4B5A67),
-        fontWeight: FontWeight.w600,
+        color: theme.primaryText,
+        fontWeight: FontWeight.w700,
         fontSize: 22.0,
       );
   String get titleMediumFamily => 'Noto Sans KR';
   bool get titleMediumIsCustom => false;
   TextStyle get titleMedium => GoogleFonts.notoSansKr(
-        color: Color(0xFF4B5A67),
-        fontWeight: FontWeight.w600,
+        color: theme.primaryText,
+        fontWeight: FontWeight.w700,
         fontSize: 20.0,
       );
   String get titleSmallFamily => 'Noto Sans KR';
   bool get titleSmallIsCustom => false;
   TextStyle get titleSmall => GoogleFonts.notoSansKr(
-        color: Color(0xFF4B5A67),
-        fontWeight: FontWeight.w600,
+        color: theme.primaryText,
+        fontWeight: FontWeight.w700,
         fontSize: 18.0,
       );
   String get labelLargeFamily => 'Noto Sans KR';
@@ -302,21 +302,21 @@ class ThemeTypography extends Typography {
   String get bodyLargeFamily => 'Noto Sans KR';
   bool get bodyLargeIsCustom => false;
   TextStyle get bodyLarge => GoogleFonts.notoSansKr(
-        color: Color(0xFF697584),
+        color: Color(0xFF5B6470),
         fontWeight: FontWeight.normal,
         fontSize: 18.0,
       );
   String get bodyMediumFamily => 'Noto Sans KR';
   bool get bodyMediumIsCustom => false;
   TextStyle get bodyMedium => GoogleFonts.notoSansKr(
-        color: Color(0xFF697584),
+        color: Color(0xFF5B6470),
         fontWeight: FontWeight.normal,
         fontSize: 16.0,
       );
   String get bodySmallFamily => 'Noto Sans KR';
   bool get bodySmallIsCustom => false;
   TextStyle get bodySmall => GoogleFonts.notoSansKr(
-        color: Color(0xFF697584),
+        color: Color(0xFF5B6470),
         fontWeight: FontWeight.normal,
         fontSize: 14.0,
       );
@@ -330,21 +330,21 @@ class DarkModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF4B39EF);
+  late Color primary = const Color(0xFF4A5563);
   late Color secondary = const Color(0xFF39D2C0);
-  late Color tertiary = const Color(0xFFEE8B60);
+  late Color tertiary = const Color(0xFF1E7BFF);
   late Color alternate = const Color(0xFF262D34);
   late Color primaryText = const Color(0xFFFFFFFF);
   late Color secondaryText = const Color(0xFF95A1AC);
   late Color primaryBackground = const Color(0xFF1D2428);
   late Color secondaryBackground = const Color(0xFF14181B);
-  late Color accent1 = const Color(0x4C4B39EF);
+  late Color accent1 = const Color(0x4C4A5563);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xB2262D34);
-  late Color success = const Color(0xFF249689);
+  late Color success = const Color(0xFF0E9F4D);
   late Color warning = const Color(0xFFF9CF58);
-  late Color error = const Color(0xFFFF5963);
+  late Color error = const Color(0xFFF0342F);
   late Color info = const Color(0xFFFFFFFF);
 }
 
