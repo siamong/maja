@@ -26,10 +26,14 @@ jobs:
       - run: flutter --version
       - run: flutter pub get
       - run: flutter build web --release --base-href /
-      - name: Custom domain and SPA fallback
+      - name: Custom domain and app routes
         run: |
           echo "greenroot.im" > build/web/CNAME
+          # Unknown URLs still load the app, but with a real 404 status.
           cp build/web/index.html build/web/404.html
+          # Known app routes get their own page so they answer 200, not 404.
+          # GitHub Pages serves /onboarding from onboarding.html (no redirect).
+          bash tool/write_route_pages.sh build/web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
