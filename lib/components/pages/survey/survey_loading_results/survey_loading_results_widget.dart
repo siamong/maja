@@ -1,5 +1,6 @@
 import '/auth/custom_auth/auth_util.dart';
 import '/backend/supabase/supabase.dart';
+import '/components/constitution_dial.dart';
 import '/components/side_navigation/side_navigation_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -69,9 +70,10 @@ class _SurveyLoadingResultsWidgetState
         ),
         'personality_id': FFAppState().specificPersonalityId,
       });
+      // Long enough for the dial to sweep through the four quadrants once.
       await Future.delayed(
         Duration(
-          milliseconds: 1000,
+          milliseconds: 2200,
         ),
       );
 
@@ -223,29 +225,26 @@ class _SurveyLoadingResultsWidgetState
                             mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
+                              const ConstitutionDial(size: 180),
+                              const SizedBox(height: 28),
                               Text(
-                                '잠시만 기다려주세요...',
-                                style: FlutterFlowTheme.of(context)
-                                    .titleLarge
-                                    .override(
-                                      font: GoogleFonts.notoSansKr(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleLarge
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleLarge
-                                            .fontStyle,
-                                      ),
-                                      color: Color(0xFFACB7C3),
-                                      fontSize: 24.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .fontStyle,
-                                    ),
+                                '체질 지도 위에서\n당신의 자리를 찾는 중',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.notoSansKr(
+                                  color: FlutterFlowTheme.of(context).primaryText,
+                                  fontSize: 22.0,
+                                  height: 1.35,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                '답변 · 체형 · 생활습관을 분석하고 있어요',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.notoSansKr(
+                                  color: Color(0xFF5B6470),
+                                  fontSize: 14.0,
+                                ),
                               ),
                             ],
                           ),

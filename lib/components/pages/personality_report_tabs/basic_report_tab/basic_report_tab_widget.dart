@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '/components/constitution_dial.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -188,10 +189,20 @@ class _BasicReportTabWidgetState extends State<BasicReportTabWidget>
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).primaryBackground,
+                  // Result header takes the constitution's colour (redesign step 3).
+                  color: ConstitutionColors.of(
+                          _model.specificPersonalityResult?.firstOrNull?.name)
+                      .withOpacity(0.10),
+                  border: Border(
+                    top: BorderSide(
+                      color: ConstitutionColors.of(
+                          _model.specificPersonalityResult?.firstOrNull?.name),
+                      width: 6.0,
+                    ),
+                  ),
                 ),
                 child: Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 46.0, 0.0, 46.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 40.0, 0.0, 40.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -221,12 +232,14 @@ class _BasicReportTabWidgetState extends State<BasicReportTabWidget>
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).titleLarge.override(
                               font: GoogleFonts.notoSansKr(
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w900,
                                 fontStyle: FlutterFlowTheme.of(context)
                                     .titleLarge
                                     .fontStyle,
                               ),
-                              fontSize: 24.0,
+                              color: ConstitutionColors.of(_model
+                                  .specificPersonalityResult?.firstOrNull?.name),
+                              fontSize: 34.0,
                               letterSpacing: 0.0,
                               fontWeight: FontWeight.bold,
                               fontStyle: FlutterFlowTheme.of(context)
@@ -295,7 +308,7 @@ class _BasicReportTabWidgetState extends State<BasicReportTabWidget>
                         ),
                       if (widget!.viewSpecificPersonality == null)
                         Text(
-                          '이번 보고서는 고객님의 체질 분석 결과를 바탕으로 \n한태양인에 대한 종합적인 정보를 제공해드립니다.',
+                          '이번 보고서는 고객님의 체질 분석 결과를 바탕으로 \n${valueOrDefault<String>(_model.specificPersonalityResult?.firstOrNull?.name, '고객님의 체질')}에 대한 종합적인 정보를 제공해드립니다.',
                           textAlign: TextAlign.center,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
