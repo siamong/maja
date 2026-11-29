@@ -46,12 +46,15 @@ class _BottomBannerLessThan3RefWidgetState
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<UserWithReferralsAndSpecificPersonalityRow>>(
-      future: UserWithReferralsAndSpecificPersonalityTable().querySingleRow(
-        queryFn: (q) => q.eqOrNull(
-          'user_id',
-          currentUserUid,
-        ),
-      ),
+      // Skip the query when logged out: an empty user_id is not a valid uuid.
+      future: currentUserUid.isEmpty
+          ? Future.value(<UserWithReferralsAndSpecificPersonalityRow>[])
+          : UserWithReferralsAndSpecificPersonalityTable().querySingleRow(
+              queryFn: (q) => q.eq(
+                'user_id',
+                currentUserUid,
+              ),
+            ),
       builder: (context, snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {

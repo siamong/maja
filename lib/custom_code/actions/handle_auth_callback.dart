@@ -20,8 +20,13 @@ Future<dynamic?> handleAuthCallback() async {
   final currentUser = await supabase.auth.currentUser;
   final userSession = await supabase.auth.currentSession;
 
-  final accessToken = userSession!.accessToken;
-  final expiresAt = userSession!.expiresAt;
+  // No session (plain visit, not a login redirect): nothing to handle.
+  if (userSession == null || currentUser == null) {
+    return null;
+  }
+
+  final accessToken = userSession.accessToken;
+  final expiresAt = userSession.expiresAt;
   final refreshToken = userSession.refreshToken;
 
   final result = {

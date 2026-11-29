@@ -71,6 +71,16 @@ class _HomeWidgetState extends State<HomeWidget> {
       }
       if ((loggedIn == false) && !widget!.isFromKakaoLogout) {
         _model.userSession = await actions.handleAuthCallback();
+        // Plain visit without a login redirect: no session, nothing to do.
+        final sessionUserId = getJsonField(
+          _model.userSession,
+          r'''$.userId''',
+        )?.toString();
+        if (_model.userSession == null ||
+            sessionUserId == null ||
+            sessionUserId.isEmpty) {
+          return;
+        }
         GoRouter.of(context).prepareAuthEvent();
         await authManager.signIn(
           authenticationToken: getJsonField(
@@ -90,10 +100,11 @@ class _HomeWidgetState extends State<HomeWidget> {
             r'''$.userId''',
           ).toString(),
         );
+        // Always filter by the signed-in user's id; never query without it.
         _model.currentUser1 = await UsersTable().queryRows(
-          queryFn: (q) => q.eqOrNull(
+          queryFn: (q) => q.eq(
             'id',
-            currentUserUid,
+            sessionUserId,
           ),
         );
         if (_model.currentUser1?.firstOrNull == null) {
