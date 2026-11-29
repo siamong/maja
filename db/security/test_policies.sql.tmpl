@@ -5,6 +5,7 @@ begin;
 /*PHASE_A*/
 /*PHASE_B*/
 /*PHASE_C*/
+/*PHASE_D*/
 
 create temp table t (n serial, who text, label text, expect text, got text);
 grant all on t to public;
@@ -63,6 +64,11 @@ begin
     ['anon','can call notification routines','false','select bool_or(has_function_privilege(''anon'', p.oid, ''EXECUTE'')) from pg_proc p where p.proname in (''send_referral_notifications'',''send_weekly_referral_notifications'')'],
     ['anon','http_* still in API schema public','0','select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = ''public'' and p.proname like ''http%'''],
     ['anon','http_post resolvable for cron (postgres search_path)','true','select (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = any(string_to_array(replace(replace(coalesce((select substring(c from ''search_path=(.*)'') from pg_roles r, unnest(r.rolconfig) c where r.rolname = ''postgres'' and c like ''search_path=%''), ''public''), ''"'', ''''), '' '', ''''), '','')) and p.proname = ''http_post'') > 0'],
+    ['anon','storage: upload product image','ERR','insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-anon.png'')'],
+    ['anon','storage: delete product images','ERR','with x as (delete from storage.objects where bucket_id = ''product'' returning 1) select count(*) from x'],
+    ['anon','storage: read product images','>0','select count(*) from storage.objects where bucket_id = ''product'''],
+    ['member','storage: upload product image','ERR','insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-member.png'')'],
+    ['member','storage: delete product images','ERR','with x as (delete from storage.objects where bucket_id = ''product'' returning 1) select count(*) from x'],
     ['member','can call notification routines','false','select bool_or(has_function_privilege(''authenticated'', p.oid, ''EXECUTE'')) from pg_proc p where p.proname in (''send_referral_notifications'',''send_weekly_referral_notifications'')'],
     ['member','users select','1','select count(*) from public.users'],
     ['member','own profile update','1','with x as (update public.users set city = city where id = auth.uid() returning 1) select count(*) from x'],
@@ -87,6 +93,7 @@ begin
     ['admin','admin review view','>0','select count(*) from public.review_with_user_data'],
     ['admin','all responses','=responses','select count(*) from public.responses'],
     ['admin','users_with_referrals all','=uwr','select count(*) from public.user_with_referrals_and_specific_personality'],
+    ['admin','storage: upload product image','1','with x as (insert into storage.objects(bucket_id, name) values (''product'', ''dry-run-admin.png'') returning 1) select count(*) from x'],
     ['member','responses insert own','1','with x as (insert into public.responses("user", a_points) values (auth.uid(), 1) returning 1) select count(*) from x'],
     ['member','review insert own','1','with x as (insert into public.reviews(user_id, content, rating, type) values (auth.uid(), ''t'', 5, ''basic'') returning 1) select count(*) from x'],
     ['member','click log insert own','1','with x as (insert into public.item_analytics(store_item_id, user_id) select id, auth.uid() from public.store_item limit 1 returning 1) select count(*) from x'],
