@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'zeodium.dart';
 
@@ -480,6 +481,23 @@ class _ZeodiumSection extends StatelessWidget {
               ),
           ],
         ),
+        const SizedBox(height: 24),
+        Material(
+          color: _teal,
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: () => launchUrl(
+              Uri.base.resolve('/zeodium/'),
+              webOnlyWindowName: '_self',
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              child: Text('행성에 착륙하기',
+                  style: _t(15, w: FontWeight.w700, color: _space, height: 1.2)),
+            ),
+          ),
+        ),
         const SizedBox(height: 16),
         Text('ZEO는 앱 안에서 쓰는 포인트형 토큰이에요. 현금으로 바꾸거나 밖으로 보낼 수 없어요.',
             textAlign: wide ? TextAlign.left : TextAlign.center,
@@ -589,7 +607,7 @@ class _Faq extends StatelessWidget {
     ),
     (
       '제오디움 행성은 뭔가요?',
-      '체질에 맞춘 명상·운동·사우나·식단을 해 보는 마자의 웰니스 행성이에요. 미션을 마치면 앱 안에서 쓰는 ZEO 토큰을 받아요.'
+      '체질에 맞춘 명상·운동·사우나·식단을 해 보는 마자의 웰니스 행성이에요. 미션을 마치면 앱 안에서 쓰는 ZEO 토큰을 받아요. 홈의 \'행성에 착륙하기\'를 누르면 들어갈 수 있어요.'
     ),
   ];
 
