@@ -278,6 +278,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => TermsOfServiceWidget(),
         ),
         FFRoute(
+          name: ConsultWidget.routeName,
+          path: ConsultWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => ConsultWidget(),
+        ),
+        FFRoute(
           name: Auth1Widget.routeName,
           path: Auth1Widget.routePath,
           builder: (context, params) => Auth1Widget(),
