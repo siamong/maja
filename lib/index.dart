@@ -47,3 +47,4 @@ export '/components/pages/onboarding_copy/onboarding_copy_widget.dart'
 export '/components/pages/premium/premium_widget.dart' show PremiumWidget;
 export '/email_auth/email_auth_widget.dart' show EmailAuthWidget;
 export '/test/test_widget.dart' show TestWidget;
+export '/components/pages/consult/consult_widget.dart' show ConsultWidget;

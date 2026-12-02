@@ -538,6 +538,50 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                               () => _model.mouseRegionHovered4 = false);
                         }),
                       ),
+                      Align(
+                        alignment: AlignmentDirectional(-1.0, 0.0),
+                        child: Padding(
+                          padding:
+                              EdgeInsetsDirectional.fromSTEB(2.0, 0.0, 0.0, 0.0),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10.0),
+                            hoverColor: Color(0x1414181F),
+                            onTap: () async {
+                              if (loggedIn) {
+                                context.pushNamed(ConsultWidget.routeName);
+                                return;
+                              }
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                      '상담 AI는 로그인 후 이용할 수 있어요. 먼저 로그인해 주세요.'),
+                                ),
+                              );
+                              context.pushNamed(OnboardingWidget.routeName);
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 60.0,
+                              alignment: AlignmentDirectional(-1.0, 0.0),
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  12.0, 0.0, 12.0, 0.0),
+                              child: Text(
+                                '상담 AI',
+                                style: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      font: GoogleFonts.notoSansKr(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                      ),
+                                      letterSpacing: 0.0,
+                                    ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                       MouseRegion(
                         opaque: false,
                         cursor: MouseCursor.defer ?? MouseCursor.defer,
@@ -683,14 +727,17 @@ class _SideNavigationWidgetState extends State<SideNavigationWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 2.0, 0.0, 0.0, 0.0),
                             child: FutureBuilder<List<ResponsesRow>>(
-                              future: ResponsesTable().querySingleRow(
-                                queryFn: (q) => q
-                                    .eqOrNull(
-                                      'user',
-                                      currentUserUid,
-                                    )
-                                    .order('created_at'),
-                              ),
+                              // Logged out: no user id to filter by, so skip the query.
+                              future: currentUserUid.isEmpty
+                                  ? Future.value(<ResponsesRow>[])
+                                  : ResponsesTable().querySingleRow(
+                                      queryFn: (q) => q
+                                          .eqOrNull(
+                                            'user',
+                                            currentUserUid,
+                                          )
+                                          .order('created_at'),
+                                    ),
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
                                 if (!snapshot.hasData) {
